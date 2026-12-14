@@ -2,7 +2,7 @@
 
 > PCFM: SCCH's 53M-parameter time-series foundation model for industrial processes. Live zero-shot forecasts, what-if tests, honest scores.
 
-This file is the plain-text version of the PCFM showcase page at https://pcfm.scch.at/. It is generated at build time from the same data the page shows.
+This file is the plain-text version of the PCFM showcase page at https://software-competence-center-hagenberg.github.io/PCFM/. It is generated at build time from the same data the page shows.
 
 ## What PCFM is
 
@@ -216,7 +216,7 @@ Forecast made 2026-12-13T17:58:41Z (UTC); horizon 24 steps of 60 minutes, starti
 | Paderborn · E10 | EUR/L | 1.994 | 1.949 | 1.906 to 2.005 |
 | Paderborn · E5 | EUR/L | 2.054 | 2.009 | 1.966 to 2.065 |
 
-The block above is the snapshot from the last full build. The always-current version is https://pcfm.scch.at/data/llms-live.md, which is rewritten with every data refresh; the numbers are in https://pcfm.scch.at/data/live.json.
+The block above is the snapshot from the last full build. The always-current version is https://software-competence-center-hagenberg.github.io/PCFM/data/llms-live.md, which is rewritten with every data refresh; the numbers are in https://software-competence-center-hagenberg.github.io/PCFM/data/live.json.
 
 ## Model weights
 

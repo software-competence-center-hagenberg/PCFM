@@ -7,15 +7,15 @@ What-if benchmark (simulated systems with a known true answer): PCFM was the mos
 
 ## Docs
 
-- [Full page as Markdown](https://pcfm.scch.at/llms-full.txt): what PCFM is, how it works, every result table, method, citations and contact
-- [Live forecasts as Markdown](https://pcfm.scch.at/data/llms-live.md): the current live board, refreshed with every data update
+- [Full page as Markdown](https://software-competence-center-hagenberg.github.io/PCFM/llms-full.txt): what PCFM is, how it works, every result table, method, citations and contact
+- [Live forecasts as Markdown](https://software-competence-center-hagenberg.github.io/PCFM/data/llms-live.md): the current live board, refreshed with every data update
 
 ## Data
 
-- [Live forecasts](https://pcfm.scch.at/data/live.json): every live series with history, quantile forecasts of all models and the time they were made
-- [What-if benchmark results](https://pcfm.scch.at/data/whatif.json): simulated systems, plans, true responses and forecasts
-- [Classic control results](https://pcfm.scch.at/data/cc.json): cart-pole and pendulum simulations with forecasts
-- [Scored real-world rounds](https://pcfm.scch.at/data/rounds.json): index of all TS-Arena rounds with per-series scores; curves are in data/round_<id>.json
+- [Live forecasts](https://software-competence-center-hagenberg.github.io/PCFM/data/live.json): every live series with history, quantile forecasts of all models and the time they were made
+- [What-if benchmark results](https://software-competence-center-hagenberg.github.io/PCFM/data/whatif.json): simulated systems, plans, true responses and forecasts
+- [Classic control results](https://software-competence-center-hagenberg.github.io/PCFM/data/cc.json): cart-pole and pendulum simulations with forecasts
+- [Scored real-world rounds](https://software-competence-center-hagenberg.github.io/PCFM/data/rounds.json): index of all TS-Arena rounds with per-series scores; curves are in data/round_<id>.json
 
 ## Papers
 

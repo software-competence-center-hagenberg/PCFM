@@ -1,4 +1,4 @@
 User-agent: *
 Allow: /
 
-Sitemap: https://pcfm.scch.at/sitemap.xml
+Sitemap: https://software-competence-center-hagenberg.github.io/PCFM/sitemap.xml
