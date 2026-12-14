@@ -1,0 +1,28 @@
+# PCFM
+
+> PCFM: SCCH's 53M-parameter time-series foundation model for industrial processes. Live zero-shot forecasts, what-if tests, honest scores.
+
+Real-world rounds (TS-Arena): PCFM was the most accurate in 1 of 24 scored rounds, among the 6 models we ran ourselves.
+What-if benchmark (simulated systems with a known true answer): PCFM was the most accurate on 4 of 13 systems, among 6 models.
+
+## Docs
+
+- [Full page as Markdown](https://pcfm.scch.at/llms-full.txt): what PCFM is, how it works, every result table, method, citations and contact
+- [Live forecasts as Markdown](https://pcfm.scch.at/data/llms-live.md): the current live board, refreshed with every data update
+
+## Data
+
+- [Live forecasts](https://pcfm.scch.at/data/live.json): every live series with history, quantile forecasts of all models and the time they were made
+- [What-if benchmark results](https://pcfm.scch.at/data/whatif.json): simulated systems, plans, true responses and forecasts
+- [Classic control results](https://pcfm.scch.at/data/cc.json): cart-pole and pendulum simulations with forecasts
+- [Scored real-world rounds](https://pcfm.scch.at/data/rounds.json): index of all TS-Arena rounds with per-series scores; curves are in data/round_<id>.json
+
+## Papers
+
+- [Towards foundational digital twins in process industry: topology-constrained time-series foundation models](https://resolver.obvsg.at/urn:nbn:at:at-ubl:1-108719): Mayr, M. (2026). Towards foundational digital twins in process industry: topology-constrained time-series foundation models. PhD thesis, Johannes Kepler University Linz. resolver.obvsg.at/urn:nbn:at:at-ubl:1-108719
+- [Topologically-Constrained Any-Variate Time-Series Foundation Models for Twinning of Continuous Industrial Processes](https://doi.org/10.1007/978-3-032-34896-8_15): Mayr, M., Chasparis, G. C. (2027). Topologically-Constrained Any-Variate Time-Series Foundation Models for Twinning of Continuous Industrial Processes. In: Big Data Analytics and Knowledge Discovery (DaWaK), Springer, pp. 189–196. doi.org/10.1007/978-3-032-34896-8_15
+
+## Optional
+
+- [Model weights on Hugging Face](https://huggingface.co/software-competence-center-hagenberg/PCFM): Apache 2.0
+- [Code on GitHub](https://github.com/software-competence-center-hagenberg/PCFM)

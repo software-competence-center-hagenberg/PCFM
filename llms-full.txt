@@ -1,0 +1,264 @@
+# PCFM · Frontier forecasting
+
+> PCFM: SCCH's 53M-parameter time-series foundation model for industrial processes. Live zero-shot forecasts, what-if tests, honest scores.
+
+This file is the plain-text version of the PCFM showcase page at https://pcfm.scch.at/. It is generated at build time from the same data the page shows.
+
+## What PCFM is
+
+PCFM is SCCH’s time-series foundation model, built for industrial processes where signals drive each other and ready for any other data without training. It forecasts what comes next and what would change if you acted. With 53 million parameters it is the smallest model in our comparison. Live below, against the strongest foundation models.
+
+### One model for every system
+
+A plant, a grid or a market produces thousands of signals, but each question only needs the few that drive each other. PCFM is one fixed model: give it the history of that small group and it forecasts it, whatever the system.
+
+### What if you change the plan?
+
+PCFM reads the recorded history of a whole system, works out which signals drive which, and forecasts how everything else responds to the plan you set. It does this from the history alone, with no training on your data.
+
+### Classic control
+
+Two textbook machines, simulated. PCFM watches them move, then forecasts what happens next: left to themselves, or after a push you choose.
+
+### Real-world rounds
+
+TS-Arena runs public forecasting challenges on live data. Every model receives the same history before the round opens and is scored once the true values arrive. All rounds we took part in are listed, including the ones PCFM lost.
+
+## How it works
+
+1. **Read the history.** PCFM takes the recorded signals of the whole system at once, thousands of time steps: set-points, flows, temperatures, prices.
+2. **Find the links.** From that history it builds a graph of which variable drives which, and with what delay. This happens on the spot, with no fitting step. We call it the in-context graph.
+3. **Forecast the response.** You set the plan for the variables you control. PCFM forecasts every dependent series, with a range that should contain the outcome 8 times out of 10.
+
+## How we measured
+
+Every model received the same history, none was trained or tuned on the data shown here, and every round and system is reported, including the ones PCFM lost.
+
+- Zero-shot: no model was trained or tuned on any of the systems or series shown.
+- One fixed set of PCFM weights produced every forecast.
+- Every model received the same history and, for what-if, the same plan.
+- What-if measure: effect error EE = mean |predicted effect - true effect| / mean |true effect| (0 = exact, 1 = no-change).
+- History length: PCFM gets min(C, 8192 - H) context steps (C_used); other models get the window's full context C.
+- Real-world rounds: MASE for the median forecast and a scaled quantile loss for the 80 % range, both scaled by the error of repeating the last known value.
+
+## Results, including the losses
+
+Size and accuracy. PCFM has 53 million parameters, the fewest of the models we compare (TiRex-2 82.5 M, Chronos-2 120 M, Timestral 209 M, TimesFM 3.0 330 M). Typical what-if error (geometric mean, lower is better): TimesFM 3.0 0.24, Timestral 0.25, PCFM 0.26, Chronos-2 0.38, TiRex-2 0.42. Typical error in the real-world rounds: TimesFM 3.0 0.36, Timestral 0.36, Chronos-2 0.38, TiRex-2 0.39, PCFM 0.43. Every model that is more accurate is larger, so PCFM is on the size-accuracy Pareto front in the what-if tests and the real-world rounds.
+
+- Real-world rounds (TS-Arena): PCFM was the most accurate in 1 of 24 scored rounds, among the 6 models we ran ourselves.
+- What-if benchmark (simulated systems with a known true answer): PCFM was the most accurate on 4 of 13 systems, among 6 models.
+- 4 further systems cannot be worked out from history alone and are shown to mark the limits.
+- Classic control, cart and pole, with a push: PCFM ranks 3rd of 6.
+- Classic control, pendulum, with a push: PCFM ranks 2nd of 6.
+- Classic control, cart and pole, free run: PCFM ranks 1st of 6.
+- Classic control, pendulum, free run: PCFM ranks 3rd of 6.
+
+### Real-world rounds
+
+Each round is a public TS-Arena forecasting challenge. Error is the mean absolute scaled error (MASE) averaged over the round's series: lower is better, and 1 is as good as repeating the last known value.
+
+| Challenge | Forecast day | Series | PCFM rank | PCFM error | Best model (error) |
+|---|---|---|---|---|---|
+| Power prices · next 24 h | 5 Dec 2026 | 15 | 5th of 6 | 2.741 | TimesFM 3.0 (0.563) |
+| Power prices · next 24 h | 6 Dec 2026 | 15 | 6th of 6 | 0.697 | TimesFM 3.0 (0.300) |
+| Power prices · next 24 h | 7 Dec 2026 | 15 | 4th of 6 | 0.639 | TimesFM 3.0 (0.515) |
+| Power prices · next 24 h | 8 Dec 2026 | 15 | 5th of 6 | 1.441 | TimesFM 3.0 (0.758) |
+| Power prices · next 24 h | 9 Dec 2026 | 15 | 4th of 6 | 1.538 | TimesFM 3.0 (1.149) |
+| Power prices · next 24 h | 10 Dec 2026 | 15 | 5th of 6 | 0.950 | TimesFM 3.0 (0.682) |
+| Power prices · next 3 days | 3 Dec 2026 | 15 | 2nd of 6 | 0.801 | Chronos-2 (0.757) |
+| Power prices · next 3 days | 4 Dec 2026 | 15 | 3rd of 6 | 0.566 | Chronos-2 (0.531) |
+| Power prices · next 3 days | 5 Dec 2026 | 15 | 5th of 6 | 1.094 | TimesFM 3.0 (0.654) |
+| Power prices · next 3 days | 6 Dec 2026 | 15 | 3rd of 6 | 0.713 | Timestral (0.629) |
+| Power prices · next 3 days | 7 Dec 2026 | 15 | 1st of 6 | 0.844 | PCFM (0.844) |
+| Power prices · next 3 days | 8 Dec 2026 | 15 | 2nd of 6 | 1.051 | Timestral (0.940) |
+| Fuel prices · next 24 h (15 min) | 6 Dec 2026 | 9 | 5th of 6 | 0.111 | Timestral (0.095) |
+| Fuel prices · next 24 h (15 min) | 7 Dec 2026 | 9 | 5th of 6 | 0.142 | Timestral (0.120) |
+| Fuel prices · next 24 h (15 min) | 8 Dec 2026 | 9 | 5th of 6 | 0.168 | Timestral (0.140) |
+| Fuel prices · next 24 h (15 min) | 9 Dec 2026 | 9 | 5th of 6 | 0.141 | TiRex-2 (0.098) |
+| Fuel prices · next 24 h (15 min) | 10 Dec 2026 | 9 | 4th of 6 | 0.232 | Chronos-2 (0.167) |
+| Fuel prices · next 24 h (15 min) | 11 Dec 2026 | 9 | 5th of 6 | 0.153 | Seasonal naive (0.097) |
+| Fuel prices · next 24 h (hourly) | 6 Dec 2026 | 9 | 6th of 6 | 0.181 | Timestral (0.103) |
+| Fuel prices · next 24 h (hourly) | 7 Dec 2026 | 9 | 5th of 6 | 0.111 | Chronos-2 (0.076) |
+| Fuel prices · next 24 h (hourly) | 8 Dec 2026 | 9 | 5th of 6 | 0.167 | Chronos-2 (0.122) |
+| Fuel prices · next 24 h (hourly) | 9 Dec 2026 | 9 | 5th of 6 | 0.118 | Timestral (0.101) |
+| Fuel prices · next 24 h (hourly) | 10 Dec 2026 | 9 | 5th of 6 | 0.412 | TiRex-2 (0.360) |
+| Fuel prices · next 24 h (hourly) | 11 Dec 2026 | 9 | 6th of 6 | 0.234 | Seasonal naive (0.092) |
+
+### What-if benchmark (WhatIfBench v0)
+
+Each system is simulated, so the true response to a changed plan is known. The number is the error of the predicted change: 0 is exact, 1 is no better than ignoring the plan.
+
+| System | PCFM error | PCFM rank | Best model (error) |
+|---|---|---|---|
+| Slow, smooth response | 0.09 | 1st of 6 | PCFM (0.09) |
+| Long delay before the effect | 0.42 | 1st of 6 | PCFM (0.42) |
+| A valve with an uneven effect | 0.10 | 4th of 6 | TimesFM 3.0 (0.06) |
+| Effect passes through several stages | 0.19 | 1st of 6 | PCFM (0.19) |
+| Two causes, one effect | 0.37 | 2nd of 6 | TimesFM 3.0 (0.24) |
+| Feedback loop | 0.22 | 2nd of 6 | Timestral (0.13) |
+| Chemical reactor that heats itself | 0.44 | 4th of 6 | Timestral (0.09) |
+| Four connected tanks | 0.19 | 3rd of 6 | Timestral (0.12) |
+| A plan in a gap of the history | 0.08 | 1st of 6 | PCFM (0.08) |
+| A plan beyond anything in the history | 0.37 | 4th of 6 | Timestral (0.13) |
+| A plan the history never showed: smooth response | 0.13 | 4th of 6 | TimesFM 3.0 (0.06) |
+| A plan the history never showed: uneven valve | 0.13 | 3rd of 6 | TimesFM 3.0 (0.05) |
+| A plan the history never showed: four tanks | 0.14 | 2nd of 6 | Timestral (0.13) |
+
+### Where history alone is not enough
+
+The benchmark rates these systems as ones whose response cannot be recovered from the history in most cases. Models are not ranked here; the last column is how often the true response falls inside PCFM's 80 % range.
+
+| System | Share of cases recoverable from history | True response inside PCFM's 80 % range |
+|---|---|---|
+| Hidden common cause | 0 % | 18 % |
+| Power price from supply and demand | 0 % | 85 % |
+| A cold snap colder than any on record | 20 % | 62 % |
+| Chaotic system | 8 % | 69 % |
+
+### Classic control (our own simulations)
+
+| Case | Measure | PCFM | PCFM rank | Best model |
+|---|---|---|---|---|
+| Cart and pole, with a push | error of the predicted change (1 = ignoring the push) | 0.77 | 3rd of 6 | Timestral (0.37) |
+| Pendulum, with a push | error of the predicted change (1 = ignoring the push) | 0.38 | 2nd of 6 | Timestral (0.14) |
+| Cart and pole, free run | forecast error (1 = repeating the last value) | 0.79 | 1st of 6 | PCFM (0.79) |
+| Pendulum, free run | forecast error (1 = repeating the last value) | 0.046 | 3rd of 6 | Timestral (0.026) |
+
+## PCFM live forecasts
+
+Snapshot of the forecasts shown on the live board. Newest forecast made at 2026-12-13T18:03:09Z (UTC).
+PCFM is a zero-shot model: it was not trained or tuned on these series. "80 % range" is the band between its 10th and 90th percentile.
+Scores for these forecasts appear once the real values are published. Machine-readable data: live.json in this folder.
+
+### Power prices · next 24 h
+
+Forecast made 2026-12-13T18:00:01Z (UTC); horizon 96 steps of 15 minutes, starting 2026-12-14 22:00:00+00:00; 15 series.
+
+| Series | Unit | Latest known value | PCFM at the end of the horizon | 80 % range there |
+|---|---|---|---|---|
+| Austria AT | Euro | 200 | 197.2 | 169.1 to 253.8 |
+| Belgium BE | Euro | 135.1 | 148.2 | 118.8 to 190.4 |
+| Czech Republic CZ | Euro | 153.6 | 160.9 | 145.6 to 198.6 |
+| Denmark 1 DK1 | Euro | 132.3 | 154.7 | 123.1 to 205.3 |
+| Denmark 2 DK2 | Euro | 135.8 | 165.6 | 126.4 to 228.4 |
+| France FR | Euro | 139.1 | 143.5 | 116.5 to 183.8 |
+| Germany/Luxembourg DE-LU | Euro | 132.3 | 135.7 | 105.2 to 183.6 |
+| Hungary HU | Euro | 235.6 | 196.6 | 147.3 to 357.9 |
+| Italy (North) IT-NORTH | Euro | 200 | 205 | 190.6 to 221.7 |
+| Neighbors DE/LU DE-LU_neighbors | Euro | 152.4 | 165.7 | 149.4 to 192.7 |
+| Netherlands NL | Euro | 133.1 | 139.8 | 110.1 to 184 |
+| Norway 2 NO2 | Euro | 153.9 | 163 | 146.1 to 188.1 |
+| Poland PL | Euro | 161.3 | 138.6 | 91.28 to 243.2 |
+| Slovenia SI | Euro | 200 | 177.5 | 149.5 to 213.7 |
+| Switzerland CH | Euro | 196.6 | 199.6 | 183.8 to 219.1 |
+
+### Power prices · next 3 days
+
+Forecast made 2026-12-13T18:01:21Z (UTC); horizon 72 steps of 60 minutes, starting 2026-12-14 22:00:00+00:00; 15 series.
+
+| Series | Unit | Latest known value | PCFM at the end of the horizon | 80 % range there |
+|---|---|---|---|---|
+| Austria AT | Euro | 207 | 215.2 | 170.2 to 309.8 |
+| Belgium BE | Euro | 154.5 | 185.4 | 129.5 to 250.8 |
+| Czech Republic CZ | Euro | 164 | 186.9 | 148.2 to 267.9 |
+| Denmark 1 DK1 | Euro | 152.1 | 177.6 | 130.4 to 240.2 |
+| Denmark 2 DK2 | Euro | 155.1 | 183.9 | 140.5 to 247.5 |
+| France FR | Euro | 157.9 | 160.1 | 51.76 to 249 |
+| Germany/Luxembourg DE-LU | Euro | 151.9 | 185.7 | 133 to 255.8 |
+| Hungary HU | Euro | 280 | 229.6 | 162.6 to 376.4 |
+| Italy (North) IT-NORTH | Euro | 210.2 | 216.2 | 187.3 to 253.9 |
+| Neighbors DE/LU DE-LU_neighbors | Euro | 168.4 | 186.2 | 144.2 to 254.5 |
+| Netherlands NL | Euro | 152.7 | 177.8 | 132.7 to 243 |
+| Norway 2 NO2 | Euro | 164.6 | 178.8 | 150.4 to 213.4 |
+| Poland PL | Euro | 178.4 | 160 | 85.75 to 292.3 |
+| Slovenia SI | Euro | 210.5 | 215.1 | 166.3 to 320.1 |
+| Switzerland CH | Euro | 210.7 | 208.5 | 183 to 247.7 |
+
+### Austrian grid · next 24 h
+
+Forecast made 2026-12-13T18:03:09Z (UTC); horizon 96 steps of 15 minutes, starting 2026-12-13 16:00:00+00:00; 3 series. Source: Energy-Charts.info (Fraunhofer ISE), CC BY 4.0; data from ENTSO-E / APG.
+
+| Series | Unit | Latest known value | PCFM at the end of the horizon | 80 % range there |
+|---|---|---|---|---|
+| Austria · electricity demand | MW | 7913 | 9717 | 8321 to 10290 |
+| Austria · solar power | MW | 4 | 13.65 | -10.41 to 63.29 |
+| Austria · wind power | MW | 1944 | 1259 | 111.5 to 3214 |
+
+### Fuel prices · next 24 h (15 min)
+
+Forecast made 2026-12-13T17:58:15Z (UTC); horizon 96 steps of 15 minutes, starting 2026-12-13 11:30:00+00:00; 9 series.
+
+| Series | Unit | Latest known value | PCFM at the end of the horizon | 80 % range there |
+|---|---|---|---|---|
+| Berlin · Diesel | EUR/L | 2.209 | 2.181 | 2.082 to 2.234 |
+| Berlin · E10 | EUR/L | 2.019 | 2.036 | 1.908 to 2.094 |
+| Berlin · E5 | EUR/L | 2.079 | 2.095 | 1.967 to 2.154 |
+| Hamburg · Diesel | EUR/L | 2.199 | 2.203 | 2.085 to 2.339 |
+| Hamburg · E10 | EUR/L | 2.009 | 2.032 | 1.935 to 2.198 |
+| Hamburg · E5 | EUR/L | 2.069 | 2.092 | 1.995 to 2.258 |
+| Paderborn · Diesel | EUR/L | 2.199 | 2.173 | 2.118 to 2.244 |
+| Paderborn · E10 | EUR/L | 2.039 | 2.034 | 1.961 to 2.102 |
+| Paderborn · E5 | EUR/L | 2.099 | 2.094 | 2.021 to 2.162 |
+
+### Fuel prices · next 24 h (hourly)
+
+Forecast made 2026-12-13T17:58:41Z (UTC); horizon 24 steps of 60 minutes, starting 2026-12-13 12:00:00+00:00; 9 series.
+
+| Series | Unit | Latest known value | PCFM at the end of the horizon | 80 % range there |
+|---|---|---|---|---|
+| Berlin · Diesel | EUR/L | 2.174 | 2.144 | 2.059 to 2.238 |
+| Berlin · E10 | EUR/L | 1.974 | 1.948 | 1.871 to 2.034 |
+| Berlin · E5 | EUR/L | 2.034 | 2.008 | 1.931 to 2.094 |
+| Hamburg · Diesel | EUR/L | 2.144 | 2.078 | 2.011 to 2.16 |
+| Hamburg · E10 | EUR/L | 1.979 | 1.952 | 1.889 to 2.035 |
+| Hamburg · E5 | EUR/L | 2.039 | 2.011 | 1.949 to 2.095 |
+| Paderborn · Diesel | EUR/L | 2.149 | 2.101 | 2.043 to 2.169 |
+| Paderborn · E10 | EUR/L | 1.994 | 1.949 | 1.906 to 2.005 |
+| Paderborn · E5 | EUR/L | 2.054 | 2.009 | 1.966 to 2.065 |
+
+The block above is the snapshot from the last full build. The always-current version is https://pcfm.scch.at/data/llms-live.md, which is rewritten with every data refresh; the numbers are in https://pcfm.scch.at/data/live.json.
+
+## Model weights
+
+PCFM has about 53 million parameters. Weights: Apache 2.0, at https://huggingface.co/software-competence-center-hagenberg/PCFM.
+
+## References
+
+1. Mayr, M. (2026). Towards foundational digital twins in process industry: topology-constrained time-series foundation models. PhD thesis, Johannes Kepler University Linz. resolver.obvsg.at/urn:nbn:at:at-ubl:1-108719
+2. Mayr, M., Chasparis, G. C. (2027). Topologically-Constrained Any-Variate Time-Series Foundation Models for Twinning of Continuous Industrial Processes. In: Big Data Analytics and Knowledge Discovery (DaWaK), Springer, pp. 189–196. doi.org/10.1007/978-3-032-34896-8_15
+
+```bibtex
+@phdthesis{mayr2026foundational,
+  author = {Mayr, Michael},
+  title  = {Towards foundational digital twins in process industry: topology-constrained time-series foundation models},
+  school = {Johannes Kepler University Linz},
+  year   = {2026},
+  url    = {https://resolver.obvsg.at/urn:nbn:at:at-ubl:1-108719}
+}
+
+@inproceedings{mayr2027topologically,
+  author    = {Mayr, Michael and Chasparis, Georgios C.},
+  title     = {Topologically-Constrained Any-Variate Time-Series Foundation Models for Twinning of Continuous Industrial Processes},
+  booktitle = {Big Data Analytics and Knowledge Discovery (DaWaK)},
+  publisher = {Springer},
+  pages     = {189--196},
+  year      = {2027},
+  doi       = {10.1007/978-3-032-34896-8_15}
+}
+```
+
+## Contact
+
+Dr. techn. Michael Mayr, Researcher and Senior Data Scientist, Software Competence Center Hagenberg (SCCH). Email: michael.mayr@scch.at
+
+- Code on GitHub: https://github.com/software-competence-center-hagenberg/PCFM
+- Weights on Hugging Face: https://huggingface.co/software-competence-center-hagenberg/PCFM
+- Profile at SCCH: https://www.scch.at/team/michael.mayr
+- LinkedIn: https://www.linkedin.com/in/michael-mayr/
+- Google Scholar: https://scholar.google.com/citations?user=VRdwqXoAAAAJ
+- ORCID: https://orcid.org/0000-0002-8736-6704
+- dblp: https://dblp.org/pid/169/0396.html
+
+## Data and credits
+
+Data and credits. Real-world rounds: public data from TS-Arena (ts-arena.live), with fuel prices from Tankerkoenig and day-ahead electricity prices from SMARD. Austrian grid card: demand, solar and wind from Energy-Charts.info (Fraunhofer ISE, CC BY 4.0), based on ENTSO-E and APG data; we score those forecasts ourselves. Synthetic systems: WhatIfBench v0. Classic control: our own simulations of a cart with a hanging pole and a driven pendulum, not part of WhatIfBench. Models compared: PCFM (Software Competence Center Hagenberg), Chronos-2 (Amazon), TiRex-2 (NXAI), TimesFM 3.0 (Google Research), Timestral (Mistral AI), and a seasonal-naive baseline. Model names belong to their makers.
